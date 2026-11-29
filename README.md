@@ -32,9 +32,17 @@ RADIS_CLIENT_KEY=your-encrypted-client-key
 ```js
 import Radis from "radis-node";
 
+const clientKey = process.env.RADIS_CLIENT_KEY;
+
+if (!clientKey) {
+  throw new Error(
+    "RADIS_CLIENT_KEY is required. Add it to your environment before connecting Desi Radis the server.",
+  );
+}
+
 const myCache = new Radis({
-  clientKey: process.env.RADIS_CLIENT_KEY,
-  timeout: 10_000,
+  clientKey: clientKey,
+  timeout: 10000,
 });
 
 export default myCache;
@@ -45,10 +53,10 @@ export default myCache;
 All methods are asynchronous because the SDK communicates with the Radis server over HTTP. Always use `await`.
 
 ```js
-await myCache.set("user:101", { name: "Asha", active: true }, 3600);
+await myCache.set("user:101", { name: "Ram", active: true }, 3600);
 
 const user = await myCache.get("user:101");
-console.log(user); // { name: "Asha", active: true }
+console.log(user); // { name: "Ram", active: true }
 
 const exists = await myCache.exists("user:101");
 const remaining = await myCache.ttl("user:101");
@@ -82,7 +90,7 @@ await myCache.del("user:101");
 ```js
 await myCache.mset(
   {
-    "user:101": { name: "Asha" },
+    "user:101": { name: "Ram" },
     "user:102": { name: "Ravi" },
   },
   3600,

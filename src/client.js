@@ -2,7 +2,7 @@ import { RadisError, RadisNetworkError } from "./errors.js";
 
 import { RADIS_API_BASE_URL } from "./config.js";
 
-const DEFAULT_TIMEOUT = 10_000;
+const DEFAULT_TIMEOUT = 10000;
 const DEFAULT_API_PATH = "/api/v1/cache";
 
 /**
