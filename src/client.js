@@ -55,14 +55,19 @@ export class Radis {
         try {
           payload = JSON.parse(raw);
         } catch {
-          payload = { message: raw };
+          payload = raw;
         }
       }
 
       if (!response.ok || payload?.success === false) {
-        throw new RadisError(payload?.message || "Radis request failed", {
-          payload,
-        });
+        throw new RadisError(
+          payload?.message ||
+            (typeof payload === "string" ? payload : "Radis request failed"),
+          {
+            status: response.status,
+            error: payload,
+          },
+        );
       }
 
       return payload;
