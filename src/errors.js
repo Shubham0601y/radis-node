@@ -14,9 +14,9 @@ export class RadisError extends Error {
 
   toJSON() {
     return {
-      name: this.name,
-      status: this.status,
-      message: this.message,
+      // name: this.name,
+      // status: this.status,
+      // message: this.message,
       ...this,
     };
   }
