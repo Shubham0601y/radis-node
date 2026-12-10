@@ -10,7 +10,12 @@ const DEFAULT_API_PATH = "/api/v1/cache";
  * All TTL values are expressed in seconds. A TTL of 0 means no expiration.
  */
 export class Radis {
-  constructor({ clientKey, timeout = DEFAULT_TIMEOUT, headers = {} } = {}) {
+  constructor({
+    clientKey,
+    timeout = DEFAULT_TIMEOUT,
+    headers = {},
+    host,
+  } = {}) {
     if (!clientKey || typeof clientKey !== "string") {
       throw new TypeError("Radis requires a clientKey string");
     }
@@ -18,8 +23,9 @@ export class Radis {
       throw new TypeError("timeout must be a positive number of milliseconds");
     }
 
+    let HOST = host ? host : RADIS_API_BASE_URL;
     // API hostname is centrally configured in src/config.js.
-    this.baseURL = `${RADIS_API_BASE_URL.replace(/\/+$/, "")}${DEFAULT_API_PATH}`;
+    this.baseURL = `${HOST.replace(/\/+$/, "")}${DEFAULT_API_PATH}`;
     this.clientKey = clientKey;
     this.timeout = timeout;
     this.headers = { ...headers };
@@ -60,10 +66,15 @@ export class Radis {
       }
 
       if (!response.ok || payload?.success === false) {
+        // throw new RadisError(payload?.message || "Radis request failed", {
+        //   status: response.status,
+        //   response: response,
+        //   ...payload,
+        // });
         throw new RadisError(payload?.message || "Radis request failed", {
-          status: response.status,
-          response: response,
           ...payload,
+          status: response.status,
+          response: payload,
         });
       }
 

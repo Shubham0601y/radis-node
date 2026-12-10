@@ -108,15 +108,16 @@ import Radis, { RadisError, RadisNetworkError } from "radis-node";
 try {
   await myCache.set("session:1", { userId: 101 }, 900);
 } catch (error) {
-  if (error instanceof RadisError) {
-    console.error(error.message);
-    console.error(error.status);
-    console.error(error.details);
-  } else if (error instanceof RadisNetworkError) {
-    console.error("Could not reach Radis", error.cause);
-  } else {
-    throw error;
-  }
+  // if (error instanceof RadisError) {
+  //   console.error(error.message);
+  //   console.error(error.status);
+  //   console.error(error.details);
+  // } else if (error instanceof RadisNetworkError) {
+  //   console.error("Could not reach Radis", error.cause);
+  // } else {
+  //   throw error;
+  // }
+  throw error;
 }
 ```
 
