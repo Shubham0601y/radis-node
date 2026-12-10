@@ -1,13 +1,9 @@
 export class RadisError extends Error {
-  constructor(
-    message,
-    { status = null, response = null, cause, ...error } = {},
-  ) {
+  constructor(message, { status = null, cause, ...error } = {}) {
     super(message, cause ? { cause } : undefined);
 
     this.name = "RadisError";
     this.status = status;
-    this.response = response;
     Object.assign(this, error);
 
     if (cause) {

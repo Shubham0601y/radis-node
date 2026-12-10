@@ -74,7 +74,6 @@ export class Radis {
         throw new RadisError(payload?.message || "Radis request failed", {
           ...payload,
           status: response.status,
-          response: payload,
         });
       }
 
