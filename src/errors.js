@@ -4,6 +4,7 @@ export class RadisError extends Error {
 
     this.name = "RadisError";
     this.status = status;
+    this.message = message;
     Object.assign(this, error);
 
     if (cause) {
