@@ -11,6 +11,15 @@ export class RadisError extends Error {
       this.cause = cause;
     }
   }
+
+  toJSON() {
+    return {
+      name: this.name,
+      status: this.status,
+      message: this.message,
+      ...this,
+    };
+  }
 }
 
 export class RadisNetworkError extends RadisError {
